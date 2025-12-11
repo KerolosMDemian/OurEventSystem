@@ -1,0 +1,25 @@
+﻿@model List<ApplicationUser>
+
+<h2>Attendees</h2>
+<p>Number of Attendees: <strong>@Model.Count()</strong></p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Marked By</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.FullName</td>
+                <td>@user.Email</td>
+                <td>@user.MarkedByUser?.FullName</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a href="/User/Guests" class="btn btn-outline-primary">All Guests</a>

@@ -1,0 +1,41 @@
+﻿@if (User.IsInRole("Reception")||User.IsInRole("Admin"))
+{
+    <h2>Guest Information</h2>
+    <p><strong>Name:</strong> @Model.FullName</p>
+
+    <p>
+        Attendance status:
+        <strong>
+            @if (Model.HasAttended)
+            {
+                <span class="text-success">✓ Attend</span>
+            }
+            else
+            {
+                <span class="text-danger">❌ Did not Attend</span>
+            }
+        </strong>
+    </p>
+    @if (!Model.HasAttended)
+    {
+        <form asp-action="MarkAttendance" method="post">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-success">Attendance Registration</button>
+        </form>
+    }
+}
+else{
+    <h2 class=" text-center">Our Event</h2>
+    <div class="card-body text-center">
+           
+        
+   @* <h2>Our Event</h2> *@
+        <p>Welcome <strong>@Model.FullName</strong> ,</p>
+        <p>We are excited to have you at Event. We appreciate your involvement and look forward to your meaningful contributions throughout the event.</p>
+        <div class="text-center">
+
+            <img src="~/EGlogo.jpg" style="max-height: 200px;" />
+
+        </div>
+    </div>
+}

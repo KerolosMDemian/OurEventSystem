@@ -1,0 +1,15 @@
+# Build folders
+bin/
+obj/
+
+# Database files
+*.db
+*.sqlite
+
+# Sensitive settings
+appsettings.Development.json
+
+# User & IDE files
+*.user
+*.vs/
+.vscode/

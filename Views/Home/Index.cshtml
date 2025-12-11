@@ -1,0 +1,136 @@
+﻿@using DocumentFormat.OpenXml.Office2010.PowerPoint
+@if (User.IsInRole("Admin"))
+{
+    <div class="container mt-0">
+        <h2 class="text-center mb-4">Admin Dashboard</h2>
+
+        <div class="row mt-4 text-center justify-content-center">
+            <!-- Card 1 -->
+            <div class="col-md-4 mb-3">
+                <div class="card text-white bg-success-subtle p-3 rounded">
+                    <div class="card-header text-center">
+                        <a asp-controller="User" asp-action="ManageUsers">
+                            <i class="fa-solid fa-user fa-2xl"></i>
+                        </a>
+                        <div>Users</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-4 mb-3">
+                <div class="card text-white bg-secondary p-3 rounded">
+                    <div class="card-header text-center">
+                        <a asp-controller="Guests" asp-action="UploadExcel">
+                            <i class="fa-solid fa-tags fa-2xl"></i>
+                        </a>
+                        <div>Upload Guests Data</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else if (User.IsInRole("Reception"))
+{
+    <h3 class="text-center">Now You Can Use Your camera to Scan QR Codes </h3>
+    <div id="qrScannerContainer" style="text-align: center;">
+        <div id="reader" style="width: 90vw; max-width: 360px; margin: auto;"></div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+        const html5QrCode = new Html5Qrcode("reader");
+        const qrConfig = { fps: 10, qrbox: 200 };
+
+        html5QrCode.start(
+        { facingMode: "environment" },
+        qrConfig,
+        qrCodeMessage => {
+        window.location.href = qrCodeMessage;
+        },
+        errorMessage => {
+        console.log("QR scan error", errorMessage);
+        }
+        ).catch(err => {
+        console.error("Camera start error", err);
+        });
+        });
+    </script>
+}
+else
+{
+       <h1 class="text-center">Welcome In Our Website</h1>
+    <h2 class="text-center mb-4">Remaining until the event</h2>
+
+    <div class="container">
+        <div class="row justify-content-center text-center g-3">
+            <div class="col-6 col-sm-3">
+                <div class="card bg-light shadow">
+                    <div class="card-body">
+                        <h3 class="card-title text-primary" id="days">0</h3>
+                        <p class="card-text">Days</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-sm-3">
+                <div class="card bg-light shadow">
+                    <div class="card-body">
+                        <h3 class="card-title text-primary" id="hours">0</h3>
+                        <p class="card-text">Hours</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-sm-3">
+                <div class="card bg-light shadow">
+                    <div class="card-body">
+                        <h3 class="card-title text-primary" id="minutes">0</h3>
+                        <p class="card-text">Minutes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-sm-3">
+                <div class="card bg-light shadow">
+                    <div class="card-body">
+                        <h3 class="card-title text-primary" id="seconds">0</h3>
+                        <p class="card-text">Seconds</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <img src="~/EGlogo.jpg" class="img-fluid" style="max-height: 250px;" />
+    </div>
+
+    <script>
+        var targetDate = new Date("@ViewBag.EventDate");
+
+        function updateCountdown() {
+            var now = new Date().getTime();
+            var distance = targetDate - now;
+
+            if (distance <= 0) {
+                document.querySelector(".container").innerHTML = "<h4 class='text-center text-success'>Event Was Ended</h4>";
+                return;
+            }
+
+            var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+
+
+
+}

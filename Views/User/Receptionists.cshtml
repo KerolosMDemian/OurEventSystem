@@ -1,0 +1,31 @@
+﻿<h3>Ushers</h3>
+<table class="table">
+    <thead>
+        <tr><th>Name</th><th>Email</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var rec in Model)
+        {
+            <tr>
+                <td>@rec.FullName</td>
+                <td>@rec.Email</td>
+                <td>
+                   
+
+                      
+                 
+                    <form asp-action="DeleteUser" method="post">
+                        <input type="hidden" name="id" value="@rec.Id" />
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                    <form asp-action="ResetPassword" asp-controller="User" method="get" class="mt-1">
+                        <input type="hidden" name="id" value="@rec.Id" />
+                        <button type="submit" class="btn btn-warning">Reset Password</button>
+                    </form>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+    <a asp-action="Create" asp-controller="User" class="btn btn-outline-success">Create New Usher</a>
+</table>

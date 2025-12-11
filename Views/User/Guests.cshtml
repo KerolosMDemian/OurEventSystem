@@ -1,0 +1,37 @@
+﻿<h3>Guests</h3>
+<a href="/User/Attendees" class="btn btn-outline-success">Attended</a>
+<table class="table">
+    <thead>
+        <tr><th>Name</th><th>Email</th><th>Attended</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var guest in Model)
+        {
+            <tr>
+                <td>@guest.FullName</td>
+                <td>@guest.Email</td>
+                
+                @if (guest.HasAttended == false){
+                    <td><span class="text-danger">❌ Did not Attend</span></td>
+                }
+                else if (guest.HasAttended == true)
+                {
+                    <td>
+                        <span class="text-success">
+                            <strong><strong>✓</strong> Attend</strong>
+
+                    </span>
+
+                    </td>
+                }
+               
+                <td>
+                    <form asp-action="DeleteUser" method="post">
+                        <input type="hidden" name="id" value="@guest.Id" />
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
